@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-26
+
+### Changed
+
+- pi-durable 1.12.0, pi-ai 1.12.0 and chord 1.12.0, with the declared peers moved to `~1.12.0` and the dev pins to `1.12.0` — the shape a 1.12.0 host requires, since its loader quarantines an extension whose declared peer excludes the running host and treats pi-durable as an EXACT host module.
+- The dev toolchain moves with the family: TypeScript 7.1.2 and vitest 5.1.2.
+
 ## [0.2.0] - 2026-11-24
 
 ### Changed
@@ -18,14 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   what makes this release installable under a 1.6.0 host.
 
 ## [0.1.8] - 2026-11-17
-
 - The `@sigrun/shared` peer becomes an open floor (`>=0.5.0`) instead of a
   version-line chain (decisions C5); 0.5.0 is the first published line that
   carries the runtime value import (`accessOf`) and the `blocks` types this
   extension uses. `check-manifest` enforces the same floor. No runtime change.
 
 ## [0.1.7] - 2026-11-15
-
 - The shared peer gains the 0.19.1 line and the core floor rises to
   >=0.19.1 (the 0.19.0 tag was cut against an uncommitted tree and never
   published). The test fake-host carries the 0.18.x DeclaredSettings
@@ -34,7 +39,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.6] - 2026-11-12
 
 ### Added
-
 - The factory result declares the display title `Knowledge` (the extensions
   list and settings page show it).
 - The @sigrun/shared peer gains the 0.16.0 line (companion to core 0.16.0).
@@ -47,13 +51,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Malformed `researchTools` entries are now dropped individually while valid entries are retained; a non-array value still falls back to the full default list.
 
 ## [0.1.4] - 2026-11-08
-
 - CI: test against the latest released core (core-ref: release). No code change.
 
 ## [0.1.3] - 2026-11-07
 
 ### Added
-
 - Read-only Knowledge view: type hierarchy, searchable entities, entity details
   and history, inquiries, conversation links, and an archived-type/inquiry
   toggle. Type pages identify and describe the selected type, inquiry details
@@ -66,17 +68,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - peer pi-durable/pi-ai/chord ~1.5.0 (requires sigrun 0.11.0).
 
 ### Fixed
-
 - afterTool skips results of calls that never ran (pi-durable 1.5.0 hook semantics).
 
 ### Also in this line (0.1.0 content, restated)
-
 - Everything below, released as 0.1.0: the full knowledge extension —
   store, atomic versioned apply/undo, tools, the curation target, the
   research flag, recall mirroring and the idle pass.
 
 ### Fixed (post-merge follow-ups)
-
 - Idle pass: a kept child type's identity-key rows re-root by its
   entities, not by the child's own type id — a child type's rows live at
   its family root (the grandparent), so the old select missed them and a
@@ -88,13 +87,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.1] - 2026-11-05
 
 ### Fixed
-
 - First registry release. 0.1.0 was consumed by the npm stage
   bootstrap (the name-claiming placeholder) and never published; 0.1.1
   is the identical tree.
 
 ### Added
-
 - Package scaffold: `createKnowledge(host, deps?)` factory returning
   `defineExtension({ name: "@sigrun/knowledge" })`, arity 1, with lazily
   opened per-user databases closed on `harnessShutdown`.
@@ -134,7 +131,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   memory, collision-drop cleanup).
 
 ### Dependencies
-
 - `@sigrun/shared` peer accepts `0.5.0 || 0.6.0 || 0.6.1 || 0.7.0 ||
   0.8.0` (the runtime value imports landed on 0.5.0; recall made the
   same widening).
