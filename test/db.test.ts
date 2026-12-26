@@ -170,13 +170,13 @@ describe("validateValue", () => {
 
 describe("TypeDefSchema", () => {
 	it("rejects a type name violating the lowercase phrase pattern", async () => {
-		const { Value } = await import("typebox/value");
+		const { compile } = await import("@earendil-works/pi-schema");
 		const base = {
 			name: "clinic",
 			description: "a vet clinic",
 			fields: [],
 		};
-		expect(Value.Check(TypeDefSchema, base)).toBe(true);
-		expect(Value.Check(TypeDefSchema, { ...base, name: "Clinic" })).toBe(false);
+		expect(compile(TypeDefSchema).check(base)).toBe(true);
+		expect(compile(TypeDefSchema).check({ ...base, name: "Clinic" })).toBe(false);
 	});
 });

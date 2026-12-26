@@ -1,4 +1,15 @@
-import { Type, type TSchema } from "typebox";
+import {
+	arr,
+	bool,
+	lit,
+	map,
+	num,
+	obj,
+	opt,
+	str,
+	union,
+	unknown,
+} from "@earendil-works/pi-schema";
 
 export type FieldType =
 	| "string"
@@ -57,22 +68,22 @@ const LIST_ITEM_TYPES: readonly Exclude<FieldType, "list">[] = [
 /** Type names are lowercase singular phrases. */
 export const TYPE_NAME_PATTERN = /^[a-z][a-z0-9 -]{0,63}$/;
 
-const FieldDefSchema = Type.Object({
-	name: Type.String({ minLength: 1 }),
-	type: Type.Union(FIELD_TYPES.map((type) => Type.Literal(type))),
-	values: Type.Optional(Type.Array(Type.String())),
-	item: Type.Optional(Type.Union(LIST_ITEM_TYPES.map((type) => Type.Literal(type)))),
-	identity: Type.Optional(Type.Boolean()),
-	horizonDays: Type.Optional(Type.Number()),
-	description: Type.Optional(Type.String()),
-});
+const FieldDefSchema = obj({
+	name: str({ minLength: 1 }),
+	type: union(FIELD_TYPES.map((type) => lit(type))),
+	values: opt(arr(str())),
+	item: opt(union(LIST_ITEM_TYPES.map((type) => lit(type)))),
+	identity: opt(bool()),
+	horizonDays: opt(num()),
+	description: opt(str()),
+}, { open: true });
 
-export const TypeDefSchema: TSchema = Type.Object({
-	name: Type.String({ pattern: TYPE_NAME_PATTERN.source }),
-	description: Type.String(),
-	parent: Type.Optional(Type.String({ pattern: TYPE_NAME_PATTERN.source })),
-	fields: Type.Array(FieldDefSchema),
-});
+export const TypeDefSchema = obj({
+	name: str({ pattern: TYPE_NAME_PATTERN.source }),
+	description: str(),
+	parent: opt(str({ pattern: TYPE_NAME_PATTERN.source })),
+	fields: arr(FieldDefSchema),
+}, { open: true });
 
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 

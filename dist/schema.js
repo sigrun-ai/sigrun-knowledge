@@ -1,4 +1,4 @@
-import { Type } from "typebox";
+import { arr, bool, lit, num, obj, opt, str, union, } from "@earendil-works/pi-schema";
 const FIELD_TYPES = [
     "string",
     "number",
@@ -20,21 +20,21 @@ const LIST_ITEM_TYPES = [
 ];
 /** Type names are lowercase singular phrases. */
 export const TYPE_NAME_PATTERN = /^[a-z][a-z0-9 -]{0,63}$/;
-const FieldDefSchema = Type.Object({
-    name: Type.String({ minLength: 1 }),
-    type: Type.Union(FIELD_TYPES.map((type) => Type.Literal(type))),
-    values: Type.Optional(Type.Array(Type.String())),
-    item: Type.Optional(Type.Union(LIST_ITEM_TYPES.map((type) => Type.Literal(type)))),
-    identity: Type.Optional(Type.Boolean()),
-    horizonDays: Type.Optional(Type.Number()),
-    description: Type.Optional(Type.String()),
-});
-export const TypeDefSchema = Type.Object({
-    name: Type.String({ pattern: TYPE_NAME_PATTERN.source }),
-    description: Type.String(),
-    parent: Type.Optional(Type.String({ pattern: TYPE_NAME_PATTERN.source })),
-    fields: Type.Array(FieldDefSchema),
-});
+const FieldDefSchema = obj({
+    name: str({ minLength: 1 }),
+    type: union(FIELD_TYPES.map((type) => lit(type))),
+    values: opt(arr(str())),
+    item: opt(union(LIST_ITEM_TYPES.map((type) => lit(type)))),
+    identity: opt(bool()),
+    horizonDays: opt(num()),
+    description: opt(str()),
+}, { open: true });
+export const TypeDefSchema = obj({
+    name: str({ pattern: TYPE_NAME_PATTERN.source }),
+    description: str(),
+    parent: opt(str({ pattern: TYPE_NAME_PATTERN.source })),
+    fields: arr(FieldDefSchema),
+}, { open: true });
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 function checkScalar(type, value) {
     switch (type) {

@@ -1,4 +1,4 @@
-import { Type } from "typebox";
+import { arr, lit, map, obj, opt, str, union, unknown } from "@earendil-works/pi-schema";
 import { defineTool, } from "@earendil-works/pi-durable";
 import { audienceCovers } from "./audience.js";
 import { applyRecord } from "./apply.js";
@@ -184,41 +184,41 @@ export function createTools(deps) {
     const record = defineTool({
         name: "knowledge_record",
         description: "Record a curated knowledge update: an inquiry, any new or extended types, and the entities with their roles and cited fields, applied atomically.",
-        parameters: Type.Object({
-            inquiry: Type.Optional(Type.Object({
-                id: Type.Optional(Type.String()),
-                question: Type.String(),
-                why: Type.Optional(Type.String()),
-                outcome: Type.Optional(Type.Object({
-                    status: Type.Union([
-                        Type.Literal("open"),
-                        Type.Literal("decided"),
-                        Type.Literal("abandoned"),
+        parameters: obj({
+            inquiry: opt(obj({
+                id: opt(str()),
+                question: str(),
+                why: opt(str()),
+                outcome: opt(obj({
+                    status: union([
+                        lit("open"),
+                        lit("decided"),
+                        lit("abandoned"),
                     ]),
-                    what: Type.Optional(Type.String()),
+                    what: opt(str()),
                 })),
             })),
-            types: Type.Optional(Type.Array(TypeDefSchema, { maxItems: 10 })),
-            entities: Type.Array(Type.Object({
-                id: Type.Optional(Type.String()),
-                type: Type.String(),
-                name: Type.String(),
-                keys: Type.Record(Type.String(), Type.String()),
-                fields: Type.Record(Type.String(), Type.Object({
-                    value: Type.Unknown(),
-                    source: Type.String(),
-                    observedAt: Type.String(),
+            types: opt(arr(TypeDefSchema, { maxItems: 10 })),
+            entities: arr(obj({
+                id: opt(str()),
+                type: str(),
+                name: str(),
+                keys: map(str()),
+                fields: map(obj({
+                    value: unknown(),
+                    source: str(),
+                    observedAt: str(),
                 })),
-                attributes: Type.Optional(Type.Record(Type.String(), Type.Unknown())),
-                role: Type.Optional(Type.Union([
-                    Type.Literal("candidate"),
-                    Type.Literal("shortlisted"),
-                    Type.Literal("rejected"),
-                    Type.Literal("chosen"),
+                attributes: opt(map(unknown())),
+                role: opt(union([
+                    lit("candidate"),
+                    lit("shortlisted"),
+                    lit("rejected"),
+                    lit("chosen"),
                 ])),
-                reason: Type.Optional(Type.String()),
+                reason: opt(str()),
             }), { maxItems: 50 }),
-        }),
+        }, { open: true }),
         replay: "safe",
         async execute(args, api) {
             const conversationId = Number(api.conversationId);
@@ -261,23 +261,23 @@ export function createTools(deps) {
     const find = defineTool({
         name: "knowledge_find",
         description: "Search curated knowledge: types, entities (with their cited fields, roles and inquiries) by type, field comparison, inquiry question or text.",
-        parameters: Type.Object({
-            queries: Type.Array(Type.Object({
-                text: Type.Optional(Type.String()),
-                type: Type.Optional(Type.String()),
-                field: Type.Optional(Type.Object({
-                    name: Type.String(),
-                    op: Type.Union([
-                        Type.Literal("eq"),
-                        Type.Literal("lt"),
-                        Type.Literal("gt"),
-                        Type.Literal("contains"),
+        parameters: obj({
+            queries: arr(obj({
+                text: opt(str()),
+                type: opt(str()),
+                field: opt(obj({
+                    name: str(),
+                    op: union([
+                        lit("eq"),
+                        lit("lt"),
+                        lit("gt"),
+                        lit("contains"),
                     ]),
-                    value: Type.Unknown(),
+                    value: unknown(),
                 })),
-                inquiry: Type.Optional(Type.String()),
+                inquiry: opt(str()),
             }), { minItems: 1, maxItems: MAX_QUERIES }),
-        }),
+        }, { open: true }),
         replay: "safe",
         async execute(args, api, context) {
             const conversationId = Number(api.conversationId);

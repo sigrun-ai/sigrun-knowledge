@@ -1,4 +1,3 @@
-import { type TSchema } from "typebox";
 export type FieldType = "string" | "number" | "boolean" | "date" | "url" | "money" | "enum" | "list";
 export interface FieldDef {
     name: string;
@@ -23,7 +22,20 @@ export interface TypeDef {
 }
 /** Type names are lowercase singular phrases. */
 export declare const TYPE_NAME_PATTERN: RegExp;
-export declare const TypeDefSchema: TSchema;
+export declare const TypeDefSchema: import("@earendil-works/pi-schema").Schema<{
+    name: string;
+    description: string;
+    parent?: string | undefined;
+    fields: {
+        name: string;
+        type: "boolean" | "date" | "enum" | "list" | "money" | "number" | "string" | "url";
+        values?: string[] | undefined;
+        item?: "boolean" | "date" | "enum" | "money" | "number" | "string" | "url" | undefined;
+        identity?: boolean | undefined;
+        horizonDays?: number | undefined;
+        description?: string | undefined;
+    }[];
+}>;
 /**
  * Validate one field value against its definition. Returns undefined when
  * the value is valid, otherwise a short human-readable error text.
